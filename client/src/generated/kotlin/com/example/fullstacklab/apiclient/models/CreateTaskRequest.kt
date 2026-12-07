@@ -27,24 +27,27 @@ package com.example.fullstacklab.apiclient.models
 import com.fasterxml.jackson.annotation.JsonProperty
 
 /**
- * 
+ * タスクを登録するリクエストの本文。
  *
- * @param title 
- * @param description 
- * @param dueDate 
+ * @param title タスクのタイトル
+ * @param description タスクの説明
+ * @param dueDate タスクの期限日
  */
 
 
 data class CreateTaskRequest (
 
+    /* タスクのタイトル */
     @param:JsonProperty("title")
     @get:JsonProperty("title")
     val title: kotlin.String,
 
+    /* タスクの説明 */
     @param:JsonProperty("description")
     @get:JsonProperty("description")
     val description: kotlin.String? = null,
 
+    /* タスクの期限日 */
     @param:JsonProperty("dueDate")
     @get:JsonProperty("dueDate")
     val dueDate: java.time.LocalDate? = null

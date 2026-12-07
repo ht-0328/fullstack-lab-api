@@ -13,14 +13,14 @@ import jakarta.validation.constraints.Size
 import jakarta.validation.Valid
 
 /**
- * 
- * @param id 
- * @param title 
- * @param createdBy 
- * @param createdByName 
- * @param createdAt 
- * @param description 
- * @param dueDate 
+ * タスク。登録、一覧取得、詳細取得、完了のレスポンスで返す。
+ * @param id タスクの ID。登録時に自動で採番する
+ * @param title タスクのタイトル
+ * @param createdBy 登録者の ID。登録時のヘッダー X-User-Id の値
+ * @param createdByName 登録者の名前。登録時のヘッダー X-User-Name の値
+ * @param createdAt 登録日時。登録時の時刻を自動で設定する
+ * @param description タスクの説明。説明が無ければ null
+ * @param dueDate タスクの期限日。期限日が無ければ null
  * @param completedAt 完了日時。null なら未完了
  */
 data class Task(
