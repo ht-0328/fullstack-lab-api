@@ -27,24 +27,27 @@ package com.example.fullstacklab.apiclient.models
 import com.fasterxml.jackson.annotation.JsonProperty
 
 /**
- * 
+ * タスクの期限日の補足情報。外部サービス（カレンダー API）から取得した内容を返す。
  *
- * @param date 
- * @param businessDay 
- * @param holidayName 
+ * @param date 対象の日付（タスクの期限日）
+ * @param businessDay 営業日かどうか。営業日なら true、営業日でなければ false
+ * @param holidayName 祝日の名前。祝日でなければ null
  */
 
 
 data class DueDateInfo (
 
+    /* 対象の日付（タスクの期限日） */
     @param:JsonProperty("date")
     @get:JsonProperty("date")
     val date: java.time.LocalDate,
 
+    /* 営業日かどうか。営業日なら true、営業日でなければ false */
     @param:JsonProperty("businessDay")
     @get:JsonProperty("businessDay")
     val businessDay: kotlin.Boolean,
 
+    /* 祝日の名前。祝日でなければ null */
     @param:JsonProperty("holidayName")
     @get:JsonProperty("holidayName")
     val holidayName: kotlin.String? = null
