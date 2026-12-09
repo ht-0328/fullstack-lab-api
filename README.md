@@ -20,7 +20,7 @@
 
 ## エンドポイント
 
-リクエストと応答の項目は、[openapi/api.yaml](openapi/api.yaml) にあります。
+リクエストとレスポンスの項目は、[openapi/api.yaml](openapi/api.yaml) にあります。
 
 | 機能 | メソッドとパス | 説明 |
 |---|---|---|
@@ -37,7 +37,7 @@ api/
 ├── openapi/api.yaml                      # OpenAPI の仕様
 ├── src/main/kotlin/                      # API の実装（手で書くコード）
 ├── src/generated/                        # 仕様から生成したコード（手で直さない）
-├── src/main/resources/db/migration/      # DB の表を作る・変える SQL
+├── src/main/resources/db/migration/      # DB のテーブルを作成・変更する SQL
 ├── src/test/                             # 単体テスト
 ├── client/                               # この API を呼ぶためのライブラリ api-client
 ├── karate/                               # API テスト
@@ -47,19 +47,19 @@ api/
 └── build.gradle.kts、gradle.properties   # ビルドの設定と、API のバージョン
 ```
 
-- **マイグレーション**: `db/migration/` の SQL は、Flyway（バージョンを付けた SQL ファイルで、DB の表を作る・変えるツール）が、API の起動時に番号の順に実行します。
+- **マイグレーション**: `db/migration/` の SQL は、Flyway（バージョンを付けた SQL ファイルで、DB のテーブルを作成・変更するツール）が、API の起動時に番号の順に実行します。
 - **表の変更**: 既にあるファイルは直しません。次の番号のファイルを足します。
-- **外部のカレンダー API**: 実物はありません。WireMock（決めておいた応答を返す、テスト用の HTTP サーバー）が代わりに応答します。応答の定義は [wiremock/mappings/](wiremock/mappings/) にあります。
+- **外部のカレンダー API**: 実物はありません。WireMock（決めておいたレスポンスを返す、テスト用の HTTP サーバー）が代わりにレスポンスを返します。レスポンスの定義は [wiremock/mappings/](wiremock/mappings/) にあります。
 
 ## OpenAPI の仕様と生成コード
 
-- [openapi/api.yaml](openapi/api.yaml) は、リクエストと応答の形を書いた OpenAPI の仕様です。
+- [openapi/api.yaml](openapi/api.yaml) は、リクエストとレスポンスの形式を書いた OpenAPI の仕様です。
 - fullstack-lab では、この仕様を「契約」とも呼びます。
 - 仕様から、次の 2 つのコードを生成します。
 
 | 生成物 | 出力先 | 説明 |
 |---|---|---|
-| サーバー側のコード | `src/generated` | リクエストを受け取るクラスのインターフェースと、リクエストと応答のクラス。[TaskController](src/main/kotlin/com/example/fullstacklab/api/task/TaskController.kt) が、このインターフェースを実装する |
+| サーバー側のコード | `src/generated` | リクエストを受け取るクラスのインターフェースと、リクエストとレスポンスのクラス。[TaskController](src/main/kotlin/com/example/fullstacklab/api/task/TaskController.kt) が、このインターフェースを実装する |
 | `api-client` | `client/src/generated` | この API を呼ぶためのライブラリ（API クライアント） |
 
 - 生成したコードは git に入れます。手では直しません。
@@ -122,7 +122,7 @@ implementation("com.example.fullstacklab:api-client:<バージョン>")
 | 種類 | コマンド | 確認内容 |
 |---|---|---|
 | 単体テスト | `docker build --target test .` | 生成したコードが仕様と一致すること。外部のカレンダー API の呼び出し（[CalendarClientTest](src/test/kotlin/com/example/fullstacklab/api/calendar/CalendarClientTest.kt)） |
-| API テスト | `docker compose -f compose.test.yaml build && docker compose -f compose.test.yaml run --rm karate` | 起動した API が、仕様どおりの応答を返すこと（[tasks.feature](karate/features/tasks.feature)） |
+| API テスト | `docker compose -f compose.test.yaml build && docker compose -f compose.test.yaml run --rm karate` | 起動した API が、仕様どおりのレスポンスを返すこと（[tasks.feature](karate/features/tasks.feature)） |
 
 - **API テストのツール**: Karate（HTTP の API をテストするツール）です。
 - **API テストの構成**: [compose.test.yaml](compose.test.yaml) が、API、PostgreSQL、WireMock だけを起動します。他のリポジトリは要りません。
@@ -132,4 +132,4 @@ implementation("com.example.fullstacklab:api-client:<バージョン>")
 
 ## 設計の文書
 
-- エンドポイントごとの処理、エラー応答、DB の表: fullstack-lab の [docs/design/api/](https://github.com/ht-0328/fullstack-lab/blob/main/docs/design/api/README.md)
+- エンドポイントごとの処理内容、エラーレスポンス、DB のテーブル: fullstack-lab の [docs/design/api/](https://github.com/ht-0328/fullstack-lab/blob/main/docs/design/api/README.md)
